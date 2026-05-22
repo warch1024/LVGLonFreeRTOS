@@ -41,7 +41,7 @@ void TIM3_IRQHandler(void)
     // 处理定时器3更新中断
     if(TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
     {
-        lv_tick_inc(1);
+        // lv_tick_inc(1);  //已使用free rtos 任务调度器钩子函数，用于更新lvgl时间戳
     }
     TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  // 清除更新中断标志位
 }

@@ -58,9 +58,6 @@ void init(void){
     /* 系统定时器中断频率为configTICK_RATE_HZ */
     SysTick_Config(SystemCoreClock / configTICK_RATE_HZ);//设置值每秒中断1000次
 
-    /* 开启任务调度 */
-    tasks_create();
-    vTaskStartScheduler();
 
 
 }
@@ -68,6 +65,9 @@ void init(void){
 
 int main(){
     init();
+    /* 创建任务并开启任务调度 */
+    tasks_create();
+    vTaskStartScheduler();
     while(1){
     }
     return 0;

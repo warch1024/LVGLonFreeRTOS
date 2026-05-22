@@ -28,8 +28,6 @@
 
 
 extern QueueHandle_t usart1_recvQueue;
-
-
 //任务句柄
 TaskHandle_t app_task_init_handle = NULL;
 TaskHandle_t app_task_lvgl_handle = NULL;
