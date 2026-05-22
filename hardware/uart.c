@@ -45,7 +45,7 @@ void usart1_init(uint32_t baudrate)
     //接收中断配置
     NVIC_InitTypeDef NVIC_InitStruct;
     NVIC_InitStruct.NVIC_IRQChannel = USART1_IRQn;
-    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x8;
+    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x0;
     NVIC_InitStruct.NVIC_IRQChannelSubPriority = 0;
     NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;
     NVIC_Init(&NVIC_InitStruct);
@@ -55,6 +55,7 @@ void usart1_init(uint32_t baudrate)
     // 使能USART1
     USART_Cmd(USART1, ENABLE);
     usart1_recvQueue = xQueueCreate(64, sizeof(uint8_t));   // 接收队列，用于存储接收的字节
+    printf("usart1 init done \r\n");
 }
 
  int8_t usart1_send_byte(uint8_t byte)
@@ -82,7 +83,7 @@ void USART1_IRQHandler(void)    // 串口1的中断服务函数
         // xSemaphoreGiveFromISR(usart1_recvSemaphore, &status);
         uint8_t recv_byte = USART_ReceiveData(USART1); // 接收字节
         xQueueSendFromISR(usart1_recvQueue, &recv_byte, NULL);
-        // printf("%c", recv_byte);
+        printf("%c", recv_byte);
         USART_ClearITPendingBit(USART1, USART_IT_RXNE);  // 清除接收中断标志位
 
         taskEXIT_CRITICAL_FROM_ISR(status);

@@ -25,6 +25,7 @@
 #include "task1.h"
 #include "timer.h"
 #include "stdio.h"
+#include "my_lvgl_demo.h"
 
 
 extern QueueHandle_t usart1_recvQueue;
@@ -71,19 +72,21 @@ void app_task_init(void* pvParameters){
                 (UBaseType_t)7,                         /* 任务的优先级 */
                 (TaskHandle_t *)&app_task_lvgl_handle); /* 任务控制块指针 */
 
-                /* 创建usart1_recv_tackle任务 */
-    xTaskCreate((TaskFunction_t)task_usart1_recv_tackle,          /* 任务入口函数 */
-                (const char *)"task_usart1_recv_tackle",          /* 任务名字 */
-                (uint16_t)512,                          /* 任务栈大小 */
-                (void *)NULL,                           /* 任务入口函数参数 */
-                (UBaseType_t)1,                         /* 任务的优先级 */
-                (TaskHandle_t *)&usart1_recv_tackle_handle); /* 任务控制块指针 */
+    //             /* 创建usart1_recv_tackle任务 */
+    // xTaskCreate((TaskFunction_t)task_usart1_recv_tackle,          /* 任务入口函数 */
+    //             (const char *)"task_usart1_recv_tackle",          /* 任务名字 */
+    //             (uint16_t)512,                          /* 任务栈大小 */
+    //             (void *)NULL,                           /* 任务入口函数参数 */
+    //             (UBaseType_t)8,                         /* 任务的优先级 */
+    //             (TaskHandle_t *)&usart1_recv_tackle_handle); /* 任务控制块指针 */
     vTaskDelete(NULL);
 }
 
 void app_task_lvgl(void* pvParameters){
-    // lv_demo_widgets();//显示demo_widgets
+    printf("app_task_lvgl start \r\n");
+    my_lvgl_demo();//显示demo_widgets
     while(1){
+        // printf("app_task_lvgl demo widgets \r\n");
         lv_task_handler();
         vTaskDelay(5);
     }

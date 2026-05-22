@@ -260,6 +260,7 @@
 ".\objects\tasks.o"
 ".\objects\timers.o"
 ".\objects\task1.o"
+".\objects\my_lvgl_demo.o"
 ".\objects\heap_4.o"
 ".\objects\port.o"
 ".\objects\misc.o"

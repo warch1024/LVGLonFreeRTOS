@@ -2893,6 +2893,16 @@
               <FileType>5</FileType>
               <FilePath>.\free_rtos_tasks\task1.h</FilePath>
             </File>
+            <File>
+              <FileName>my_lvgl_demo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\free_rtos_tasks\my_lvgl_demo.c</FilePath>
+            </File>
+            <File>
+              <FileName>my_lvgl_demo.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\free_rtos_tasks\my_lvgl_demo.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

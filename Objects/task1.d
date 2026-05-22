@@ -184,3 +184,4 @@
 .\objects\task1.o: .\LCD\driver\touch.h
 .\objects\task1.o: .\hardware\timer.h
 .\objects\task1.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\task1.o: free_rtos_tasks\my_lvgl_demo.h
