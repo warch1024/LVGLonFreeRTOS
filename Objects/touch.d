@@ -30,6 +30,16 @@
 .\objects\touch.o: LCD\driver\lcd.h
 .\objects\touch.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\touch.o: .\system\systick.h
+.\objects\touch.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\touch.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\touch.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\touch.o: .\freeRTOS\include\projdefs.h
+.\objects\touch.o: .\freeRTOS\include\portable.h
+.\objects\touch.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\touch.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\touch.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\touch.o: .\freeRTOS\include\task.h
+.\objects\touch.o: .\freeRTOS\include\list.h
 .\objects\touch.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
 .\objects\touch.o: LCD\driver\24cxx.h
 .\objects\touch.o: LCD\driver\myiic.h

@@ -28,3 +28,13 @@
 .\objects\ultra_sound.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_can.h
 .\objects\ultra_sound.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\ultra_sound.o: .\system\systick.h
+.\objects\ultra_sound.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\ultra_sound.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\ultra_sound.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\ultra_sound.o: .\freeRTOS\include\projdefs.h
+.\objects\ultra_sound.o: .\freeRTOS\include\portable.h
+.\objects\ultra_sound.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\ultra_sound.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\ultra_sound.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\ultra_sound.o: .\freeRTOS\include\task.h
+.\objects\ultra_sound.o: .\freeRTOS\include\list.h

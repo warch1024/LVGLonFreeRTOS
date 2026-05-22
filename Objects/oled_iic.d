@@ -28,6 +28,16 @@
 .\objects\oled_iic.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_can.h
 .\objects\oled_iic.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\oled_iic.o: .\system\systick.h
+.\objects\oled_iic.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\oled_iic.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\oled_iic.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\oled_iic.o: .\freeRTOS\include\projdefs.h
+.\objects\oled_iic.o: .\freeRTOS\include\portable.h
+.\objects\oled_iic.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\oled_iic.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\oled_iic.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\oled_iic.o: .\freeRTOS\include\task.h
+.\objects\oled_iic.o: .\freeRTOS\include\list.h
 .\objects\oled_iic.o: hardware\oled_code_table.h
 .\objects\oled_iic.o: hardware\soft_iic.h
 .\objects\oled_iic.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

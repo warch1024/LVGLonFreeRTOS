@@ -28,4 +28,14 @@
 .\objects\spi_lcd.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\misc.h
 .\objects\spi_lcd.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_can.h
 .\objects\spi_lcd.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
+.\objects\spi_lcd.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\spi_lcd.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\spi_lcd.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\spi_lcd.o: .\freeRTOS\include\projdefs.h
+.\objects\spi_lcd.o: .\freeRTOS\include\portable.h
+.\objects\spi_lcd.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\spi_lcd.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\spi_lcd.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\spi_lcd.o: .\freeRTOS\include\task.h
+.\objects\spi_lcd.o: .\freeRTOS\include\list.h
 .\objects\spi_lcd.o: hardware\SPI_LCD_code_table.h

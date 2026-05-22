@@ -29,4 +29,14 @@
 .\objects\eeprom.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\eeprom.o: hardware\soft_iic.h
 .\objects\eeprom.o: .\system\systick.h
+.\objects\eeprom.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\eeprom.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\eeprom.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\eeprom.o: .\freeRTOS\include\projdefs.h
+.\objects\eeprom.o: .\freeRTOS\include\portable.h
+.\objects\eeprom.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\eeprom.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\eeprom.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\eeprom.o: .\freeRTOS\include\task.h
+.\objects\eeprom.o: .\freeRTOS\include\list.h
 .\objects\eeprom.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

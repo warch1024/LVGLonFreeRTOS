@@ -3,18 +3,14 @@
 #include <string.h>
 #include "led.h"
 #include "beep.h"
-#include "motor.h"
 #include <stdlib.h>
-#include "CO2_sensor.h"
 #include "stm32f4xx.h"
-#include "DFA_event_queue.h"
-#include "DX_BT24.h"
-#include "esp8266.h"
-#include "CAN.h"
-char uart1_cmd_cache[MAX_CMD_LEN];
-uint8_t uart1_cmd_cache_idx = 0;
+#include "FreeRTOS.h"
+#include "task.h"
+#include "semphr.h"
+#include "queue.h"
 
-
+QueueHandle_t usart1_recvQueue = NULL;
 
 void usart1_init(uint32_t baudrate)
 {
@@ -49,7 +45,7 @@ void usart1_init(uint32_t baudrate)
     //接收中断配置
     NVIC_InitTypeDef NVIC_InitStruct;
     NVIC_InitStruct.NVIC_IRQChannel = USART1_IRQn;
-    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0;
+    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x8;
     NVIC_InitStruct.NVIC_IRQChannelSubPriority = 0;
     NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;
     NVIC_Init(&NVIC_InitStruct);
@@ -58,6 +54,7 @@ void usart1_init(uint32_t baudrate)
 
     // 使能USART1
     USART_Cmd(USART1, ENABLE);
+    usart1_recvQueue = xQueueCreate(64, sizeof(uint8_t));   // 接收队列，用于存储接收的字节
 }
 
  int8_t usart1_send_byte(uint8_t byte)
@@ -68,7 +65,7 @@ void usart1_init(uint32_t baudrate)
     return 1;
 }
 
- int8_t usart1_send_string(char* str)
+ int8_t usart1_send_str(char* str)
 {
     while(*str != '\0'){
         usart1_send_byte(*str++);
@@ -79,32 +76,19 @@ void USART1_IRQHandler(void)    // 串口1的中断服务函数
 {
     if(USART_GetITStatus(USART1, USART_IT_RXNE) == SET)   //判断是否是接收中断发生
     {
-        // 处理接收中断
-        volatile uint8_t recv_byte = USART_ReceiveData(USART1); // 接收字节
-        if(USE_TRIE_OPTIMIZATION){
-            Trie_Match_Byte(recv_byte);
-        }else{
-            DFA_Match_Byte(recv_byte);// 收到字节后，将字节添加到事件队列中        
-        }
-        //发送给can
-        volatile uint8_t ret;
-        ret = can1_send_message(&recv_byte, 1, 0x800);
-        if(ret == 1){
-            printf("too long\n");
-        }
-        else if(ret == 2){
-            printf("CAN no mailbox\n");
-        }
-        else if(ret == 3){
-            printf("CAN send timeout\n");
-        }
-        else{
-            printf("CAN send success\n");
-        }
-
+        UBaseType_t status = taskENTER_CRITICAL_FROM_ISR();
+        // 释放临界区
+        // // 释放接收信号量
+        // xSemaphoreGiveFromISR(usart1_recvSemaphore, &status);
+        uint8_t recv_byte = USART_ReceiveData(USART1); // 接收字节
+        xQueueSendFromISR(usart1_recvQueue, &recv_byte, NULL);
+        // printf("%c", recv_byte);
         USART_ClearITPendingBit(USART1, USART_IT_RXNE);  // 清除接收中断标志位
+
+        taskEXIT_CRITICAL_FROM_ISR(status);
     }
 }
+
 void usart2_init(uint32_t baudrate){
     // 初始化使能USART2 pa2 pa3
     // 使能USART1时钟
@@ -139,7 +123,7 @@ void usart2_init(uint32_t baudrate){
     NVIC_InitTypeDef NVIC_InitStruct;
     //接收中断配置usatr2
     NVIC_InitStruct.NVIC_IRQChannel = USART2_IRQn;
-    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0;
+    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x80;
     NVIC_InitStruct.NVIC_IRQChannelSubPriority = 0;
     NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;
     NVIC_Init(&NVIC_InitStruct);
@@ -199,7 +183,7 @@ void usart3_init(uint32_t baudrate){
     //接收中断配置
     NVIC_InitTypeDef NVIC_InitStruct;
     NVIC_InitStruct.NVIC_IRQChannel = USART3_IRQn;
-    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0;
+    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x80;
     NVIC_InitStruct.NVIC_IRQChannelSubPriority = 0;
     NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;
     NVIC_Init(&NVIC_InitStruct);
@@ -229,8 +213,6 @@ int8_t usart3_send_str(char* str){
     }
     return 1;
 }
-
-
 
 
 

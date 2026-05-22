@@ -29,3 +29,13 @@
 .\objects\24cxx.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_can.h
 .\objects\24cxx.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\24cxx.o: .\system\systick.h
+.\objects\24cxx.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\24cxx.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\24cxx.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\24cxx.o: .\freeRTOS\include\projdefs.h
+.\objects\24cxx.o: .\freeRTOS\include\portable.h
+.\objects\24cxx.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\24cxx.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\24cxx.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\24cxx.o: .\freeRTOS\include\task.h
+.\objects\24cxx.o: .\freeRTOS\include\list.h

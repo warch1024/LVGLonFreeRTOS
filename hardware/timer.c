@@ -5,10 +5,10 @@
 #include "beep.h"
 #include "mq_2.h"
 #include "esp8266_mqtt.h"
+#include "lvgl.h"
 
 // 初始化LVGL心跳定时器
-void lvgl_tick_init(void){
-    //时钟使能
+void lvgl_tick_init(void){   //时钟使能
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM3, ENABLE);
     TIM_TimeBaseInitTypeDef timer_init_struct;
     // 初始化定时器3

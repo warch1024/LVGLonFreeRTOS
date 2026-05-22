@@ -87,13 +87,13 @@ void co2_off(int param_val){
 void co2_get_value(int param_val){
     // ... 你可以自己加
     if(CO2_sensor_control_mode == CO2_SENSOR_AUTO_CONTROL){
-        usart1_send_string("CO2 Value: ");
+        usart1_send_str("CO2 Value: ");
         printf("%d", CO2_density);
-        usart1_send_string("\r\n");
+        usart1_send_str("\r\n");
     }
     else{
-        usart1_send_string("CO2 sensor was off");
-        usart1_send_string("\r\n");
+        usart1_send_str("CO2 sensor was off");
+        usart1_send_str("\r\n");
     }
 }
 void esp8266_net_init_task(int param_val){

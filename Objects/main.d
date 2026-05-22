@@ -31,11 +31,23 @@
 .\objects\main.o: .\tools\tools.h
 .\objects\main.o: .\hardware\mq_2.h
 .\objects\main.o: .\system\systick.h
+.\objects\main.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\main.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\main.o: .\freeRTOS\include\projdefs.h
+.\objects\main.o: .\freeRTOS\include\portable.h
+.\objects\main.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\main.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\main.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\main.o: .\freeRTOS\include\task.h
+.\objects\main.o: .\freeRTOS\include\list.h
 .\objects\main.o: .\hardware\timer.h
 .\objects\main.o: .\hardware\beep.h
 .\objects\main.o: .\system\pwm.h
 .\objects\main.o: .\hardware\motor.h
 .\objects\main.o: .\hardware\uart.h
+.\objects\main.o: .\freeRTOS\include\semphr.h
+.\objects\main.o: .\freeRTOS\include\queue.h
 .\objects\main.o: .\system\retarget.h
 .\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\main.o: .\hardware\CO2_sensor.h
@@ -60,6 +72,8 @@
 .\objects\main.o: .\hardware\SPI_LCD.h
 .\objects\main.o: .\LCD\driver\lcd.h
 .\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\main.o: .\freeRTOS\include\event_groups.h
+.\objects\main.o: .\freeRTOS\include\timers.h
 .\objects\main.o: .\lvgl\lvgl.h
 .\objects\main.o: .\lvgl\src/misc/lv_log.h
 .\objects\main.o: .\lvgl\src/misc/../lv_conf_internal.h
@@ -71,7 +85,6 @@
 .\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\main.o: .\lvgl\src/misc/lv_math.h
 .\objects\main.o: .\lvgl\src/misc/lv_mem.h
-.\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\main.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 .\objects\main.o: .\lvgl\src/misc/lv_async.h
 .\objects\main.o: .\lvgl\src/misc/lv_anim_timeline.h
@@ -195,3 +208,4 @@
 .\objects\main.o: .\lvgl\demos\widgets\../lv_demos.h
 .\objects\main.o: .\lvgl\demos\widgets\../widgets/lv_demo_widgets.h
 .\objects\main.o: .\LCD\driver\touch.h
+.\objects\main.o: .\free_rtos_tasks\task1.h

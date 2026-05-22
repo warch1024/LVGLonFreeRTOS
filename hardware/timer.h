@@ -3,7 +3,7 @@
 #include "stm32f4xx.h"
 
 void timer_init(void);
-
+void lvgl_tick_init(void);
 
 #endif
 

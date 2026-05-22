@@ -29,4 +29,16 @@
 .\objects\rs485.o: D:\ProgramFiles\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\rs485.o: hardware\USART_config.h
 .\objects\rs485.o: hardware\uart.h
+.\objects\rs485.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\rs485.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\rs485.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\rs485.o: .\freeRTOS\include\projdefs.h
+.\objects\rs485.o: .\freeRTOS\include\portable.h
+.\objects\rs485.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\rs485.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\rs485.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\rs485.o: .\freeRTOS\include\task.h
+.\objects\rs485.o: .\freeRTOS\include\list.h
+.\objects\rs485.o: .\freeRTOS\include\semphr.h
+.\objects\rs485.o: .\freeRTOS\include\queue.h
 .\objects\rs485.o: .\system\systick.h

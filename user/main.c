@@ -33,35 +33,42 @@
 // #include "lcd_demo.h"
 #include "lcd.h"
 
+#include "FreeRTOS.h"
+#include "task.h"
+#include "queue.h"
+#include "semphr.h"
+#include "event_groups.h"
+
 #include "lvgl.h"
 #include "lv_port_disp.h"
 #include "lv_port_indev.h"
 #include "lv_demo_widgets.h"
 #include "touch.h"
+#include "task1.h"
 
-
+//free rtos 任务调度器钩子函数，用于更新lvgl时间戳
+void vApplicationTickHook(void){
+    lv_tick_inc(1);
+}
 
 void init(void){
-    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
-	// led_gpio_init();
-    systick_init();
-    usart1_init(115200);
-    // LCD_Init();
-    lv_init();
-    lv_port_disp_init();
-    lv_port_indev_init();
-    lv_demo_widgets();
-    lvgl_tick_init();
-    printf("init done \r\n");
+    /* 设置系统中断优先级分组4 */
+    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_4);
+
+    /* 系统定时器中断频率为configTICK_RATE_HZ */
+    SysTick_Config(SystemCoreClock / configTICK_RATE_HZ);//设置值每秒中断1000次
+
+    /* 开启任务调度 */
+    tasks_create();
+    vTaskStartScheduler();
+
+
 }
 
 
 int main(){
     init();
     while(1){
-        tp_dev.scan(0);
-        lv_task_handler();
-        delay_ms(5);
     }
     return 0;
 }

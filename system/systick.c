@@ -3,7 +3,7 @@
 
 void systick_init(void)
 {
-    SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK_Div8);//使用21M的时钟
+    // SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK_Div8);//使用21M的时钟
 }
 
 

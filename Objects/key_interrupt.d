@@ -30,3 +30,13 @@
 .\objects\key_interrupt.o: hardware\led.h
 .\objects\key_interrupt.o: .\tools\tools.h
 .\objects\key_interrupt.o: .\system\systick.h
+.\objects\key_interrupt.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\key_interrupt.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\key_interrupt.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\key_interrupt.o: .\freeRTOS\include\projdefs.h
+.\objects\key_interrupt.o: .\freeRTOS\include\portable.h
+.\objects\key_interrupt.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\key_interrupt.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\key_interrupt.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\key_interrupt.o: .\freeRTOS\include\task.h
+.\objects\key_interrupt.o: .\freeRTOS\include\list.h

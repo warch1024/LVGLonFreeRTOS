@@ -31,4 +31,16 @@
 .\objects\lcd.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\lcd.o: LCD\driver\font.h
 .\objects\lcd.o: .\hardware\uart.h
+.\objects\lcd.o: .\freeRTOS\include\FreeRTOS.h
+.\objects\lcd.o: D:\ProgramFiles\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\lcd.o: .\freeRTOS\FreeRTOSConfig.h
+.\objects\lcd.o: .\freeRTOS\include\projdefs.h
+.\objects\lcd.o: .\freeRTOS\include\portable.h
+.\objects\lcd.o: .\freeRTOS\include\deprecated_definitions.h
+.\objects\lcd.o: .\freeRTOS\portable\RVDS\ARM_CM4F\portmacro.h
+.\objects\lcd.o: .\freeRTOS\include\mpu_wrappers.h
+.\objects\lcd.o: .\freeRTOS\include\task.h
+.\objects\lcd.o: .\freeRTOS\include\list.h
+.\objects\lcd.o: .\freeRTOS\include\semphr.h
+.\objects\lcd.o: .\freeRTOS\include\queue.h
 .\objects\lcd.o: .\system\systick.h
