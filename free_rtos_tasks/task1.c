@@ -43,7 +43,7 @@ void tasks_create(void){
                 (TaskHandle_t *)&app_task_init_handle); /* 任务控制块指针 */
 }
 
-void timer_cb(void *arg){
+void timer_cb(lv_timer_t * timer){
     printf("timer_cb: \r\n");
 }
 
@@ -60,8 +60,8 @@ void app_task_init(void* pvParameters){
     // lvgl_tick_init();
 
     printf("lvgl init done \r\n");
-    //lvgl心跳定时器创建
-    lv_timer_create(timer_cb, 1000, NULL);
+    //lvgl定时器创建
+    // lv_timer_create(timer_cb, 1000, NULL);
 
     /* 创建app_task_lvgl任务 */
     xTaskCreate((TaskFunction_t)app_task_lvgl,          /* 任务入口函数 */
